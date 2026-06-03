@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Study Planner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d4f8d4;
+			 background-image: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+                      url("studyplan.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📚 My Study Planner</h1>
+
+<!-- User inputs -->
+<input type="text" id="subject" placeholder="Enter subject">
+<input type="date" id="deadline">
+<input type="number" id="hours" placeholder="Study hours">
+
+<br>
+
+<button onclick="addTask()">Add Task</button>
+<button onclick="makePlan()">Generate Plan</button>
+
+<!-- Display sections -->
+<div id="taskList"></div>
+
+<h3>Study Plan:</h3>
+<div id="planList"></div>
+
+<script>
+
+// array to store all tasks
+let tasks = [];
+
+// function to add a task
+function addTask() {
+
+    let subject = document.getElementById("subject").value;
+    let deadline = document.getElementById("deadline").value;
+    let hours = document.getElementById("hours").value;
+
+    // simple validation
+    if (subject === "" || deadline === "" || hours === "") {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    // create task object
+    let task = {
+        subject: subject,
+        deadline: new Date(deadline),
+        hours: Number(hours)
+    };
+
+    // add to array
+    tasks.push(task);
+
+    showTasks();
+}
+
+// display tasks on screen
+function showTasks() {
+
+    let output = document.getElementById("taskList");
+    output.innerHTML = "";
+
+    for (let i = 0; i < tasks.length; i++) {
+
+        output.innerHTML += `
+            <div class="box">
+                ${tasks[i].subject} | Due: ${tasks[i].deadline.toDateString()} | ${tasks[i].hours} hrs
+            </div>
+        `;
+    }
+}
+
+// generate study plan (sorted by deadline)
+function makePlan() {
+
+    // sort tasks by closest deadline first
+    tasks.sort(function(a, b) {
+        return a.deadline - b.deadline;
+    });
+
+    let output = document.getElementById("planList");
+    output.innerHTML = "";
+
+    for (let i = 0; i < tasks.length; i++) {
+
+        output.innerHTML += `
+            <div class="box">
+                Study ${tasks[i].subject} first (${tasks[i].hours} hrs)
+            </div>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
